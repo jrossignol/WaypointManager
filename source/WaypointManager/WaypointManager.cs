@@ -106,6 +106,11 @@ namespace WaypointManager
 
         private void SetupToolbar()
         {
+            if (HighLogic.LoadedScene == GameScenes.MAINMENU)
+            {
+                return;
+            }
+
             if (launcherButton == null && Config.useStockToolbar)
             {
                 ApplicationLauncher.AppScenes visibleScenes = ApplicationLauncher.AppScenes.FLIGHT |
@@ -152,6 +157,11 @@ namespace WaypointManager
         private void OnGameSceneLoad(GameScenes scene)
         {
             WaypointData.CacheWaypointData();
+            if (scene == GameScenes.MAINMENU)
+            {
+                TeardownToolbar(scene);
+            }
+
             if (scene != GameScenes.FLIGHT && scene != GameScenes.TRACKSTATION)
             {
                 showGUI = false;
