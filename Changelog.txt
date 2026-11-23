@@ -1,0 +1,136 @@
+Changelog
+
+2.8.5.2
+	Thanks to github user @RafalLauterbach for this:
+		Fix log spam if path couldn't be found (only happened when other mods add icons)
+
+2.8.5.1
+	Added code to prevent spamming of log messages when a bad icon path is loaded, now only logs the first time a bad path is loaded
+	Fixed issue where loaded textures were not being returned.
+
+2.8.5 
+	From github user @clayell:
+		Added support for Kopernicus City2 waypoints
+	Added code to show the Kopernicus buttons only when available
+	Added new right-click to the toolbar button to show/hide all waypoints
+	Added new button to settings to disable/enable the right-click menu on the toolbar button
+	Updated code to show correct version number in title bar
+	Fixed issue with selecting icons for custom waypoints, now shows the correct icon in the selection window, was getting an exception and not showing the selection window
+	Fixed issue with grouped waypoints on other planets not being shown
+	Removed toolbar icon from MainMenu, which was also putting it on the Space Center toolbar
+	Added default marker in case a bad icon path is loaded
+	Fixed issue with Kopernicus City2 markers having the wrong name for the marker
+	Removed old code loading dds or png, replaced with ToolbarControl.LoadImageFromFile()
+	Added code to only use marker icons for picking a marker for a waypoint (also will include the toolbar-blue)
+	Added a white marker so color change will work properly
+	Added code to not apply color changes to colored markers
+	For development, added code to support the HotReload mod
+	Fixed issue where opening the Add/Del Waypoint window in the Tracking Station and then going back to the Space Center without closing the windows would see the windows remain open
+	Converted all GUILayout.BeginHorizontal/GUILayout.EndHorizontal and GUILayout.BeginVertical/GUIlayout.EndVertical to using the newer HorizontalScope/VerticalScope
+	Added code to prevent invalid numbers from causing errors when entering a manual waypoint
+	Added code to delete CITY2 waypoints when leaving Flight or Tracking Station, and add them back when returning
+
+2.8.4.8 
+	Thanks to github user @Clayell for this:
+		hide toolbar button in mainmenu
+		Allow for waypoints named "Site" (was part of filter added in 2.8.4.6)
+	Added code to parse the Kopernicus City2 nodes and add those waypoints
+	Thanks to github user @chambm for this:
+		Clean up per-frame caching 
+
+2.8.4.7
+	Updated fix to not show invalid waypoints on the Sun
+
+2.8.4.6 
+	Thanks to github user @Clayell for this:
+		Edit a GUI label that is not specific to custom waypoints removing the "custom" since it's not related to custom waypoints
+	Added to bypass a Kopernicus error where it puts invalid waypoints into the system
+
+2.8.4.5
+	Added option to display Waypoint Coordinates, based on code from github user @David Shade
+
+2.8.4.4
+	Updated text in Settings window re. dragging the Nav Window
+	Small optimization regarding initializing styles, eliminating an extra function call during OnGUI
+	Fixed nav window initialization (was not setting background/opacity upon startup)
+
+2.8.4.3
+	Thanks to github user @eminterrupted for finding this bug:
+		displayOpacity was being read incorrectly from the saved config, causing the display background opacity to be reset to 50% every game restart
+	Added text to config window explaining how to drag the nav window
+	Updated version file to use github for version info
+
+2.8.4.2
+	Fixed Next flight without changing any settings, grey background is absent
+	    Multiple initializions are needed because KSP/Unity is stupid and loses the background texture between scenes
+    Added ability to control the grey scale of the display background
+	Adjusted display lines to not overlap
+
+2.8.4.1
+	Fixed setting window not displaying (unintended sideeffect of the previous update)
+	Added colored background (grey) for onscreen display (controllable via slider in settings window)
+
+2.8.4
+	Added ability to drag the onscreen live display of status to anywhere on screen (need to hold down either left or right control screen)
+	Added reset button to settings page to reset the position of the live display to the default
+	cleaned up some really old code
+
+2.8.3.5
+	Fixed path for loading files (broken by new launcher)
+
+2.8.3.4
+	Fixed memory leak caused by the WaypointManagerGameEvents being unloaded
+
+2.8.3.3
+	Added AssemblyFileVersion
+	Updated version file for 1.12
+	Fixed custom icons
+
+2.8.3.1
+	Fixed loading of contract icons
+	Optimized display of onscreen text
+	Fixed display of onscreen text position & removed word wrapping
+
+2.8.3
+	Added new dependency, SpacetuxLibrary
+	Changed Debug.Log methods to Log.Info
+	Added UI Scaling
+
+2.8.2.7
+	Fixed modname on the toolbar button
+
+2.8.2.6
+	Removed extra .version file
+
+2.8.2.5
+	Updated coordinates & altitude for the Armstrong Memorial
+
+2.8.2.4
+	Another error in version file, was https instead of http
+
+2.8.2.3
+	Fixed version file
+
+2.8.2.2
+	Added page to select import of custom waypoints
+	Patchmanager configs removed
+	Moved icons into PluginData
+	Changed loading of icons to Toolbarcontroller.LoadImageFromFile
+	Added selection window to load custom waypoints
+	Split big CustomWaypoints.InterestingSites.cfg into planet specific files
+
+2.8.2.1
+	Added custom landing site configs, make active using PatchManager and then import into WaypointManager
+
+2.8.2
+	Adoption by LinuxGuruGamer
+	Added support for ToolbarController
+	Added support for ClickThroughBlocker
+	Patch from github user @SumGuyTwitches:
+		fix kraken location off by 8 degrees
+	Patch from Github user @taniwha:
+		Use dateTimeFormatter for time period lengths
+
+	Fixed RSS compatibility with changes listed in this issue on Github:
+		https://github.com/jrossignol/WaypointManager/issues/59
+
